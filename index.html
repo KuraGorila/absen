@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Jadwal Cuci — Generator Report</title>
+<meta name="theme-color" content="#12294d">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-title">Jadwal Cuci</span>
+    <span class="brand-sub">Generator Report</span>
+  </div>
+  <nav class="viewswitch">
+    <button class="tab-btn active" data-view="input">Input</button>
+    <button class="tab-btn" data-view="preview">Preview</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ===================== INPUT VIEW ===================== -->
+  <section id="view-input" class="view active">
+
+    <div class="card settings-card">
+      <h2>Pengaturan Umum</h2>
+      <div class="grid-2">
+        <label>Judul Report
+          <input type="text" id="settingJudul" placeholder="JADWAL CUCI">
+        </label>
+        <label>Nama Perusahaan (pojok kanan atas)
+          <input type="text" id="settingCompany1" placeholder="AUTO PLUS">
+        </label>
+        <label>Sub Nama Perusahaan
+          <input type="text" id="settingCompany2" placeholder="CARWASH">
+        </label>
+        <label>Tanggal Mulai (Senin)
+          <input type="date" id="settingStartDate">
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Data Harian</h2>
+      <div class="day-tabs" id="dayTabs"></div>
+      <div id="dayFormContainer"></div>
+    </div>
+
+    <div class="card">
+      <h2>Diperhatikan</h2>
+      <p class="hint">Satu poin per baris. Akan ditampilkan sebagai daftar bernomor.</p>
+      <textarea id="settingDiperhatikan" rows="4"></textarea>
+      <label>Catatan tambahan (di bawah daftar)
+        <input type="text" id="settingCatatan" placeholder="Kalau ada yang tidak jelas bisa tanya di WA.">
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>Keterangan (Legenda Singkatan)</h2>
+      <p class="hint">Format: Singkatan = Arti (satu per baris)</p>
+      <textarea id="settingKeterangan" rows="6"></textarea>
+    </div>
+
+    <div class="action-row">
+      <button id="btnGenerate" class="btn-primary">Generate Report</button>
+      <button id="btnReset" class="btn-ghost">Reset Semua Data</button>
+    </div>
+  </section>
+
+  <!-- ===================== PREVIEW VIEW ===================== -->
+  <section id="view-preview" class="view">
+    <div class="preview-actions">
+      <button id="btnBackToInput" class="btn-ghost">← Kembali ke Input</button>
+      <button id="btnDownloadPdf" class="btn-primary">⬇ Download PDF</button>
+    </div>
+    <div id="reportRoot" class="report-root"></div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script src="https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
